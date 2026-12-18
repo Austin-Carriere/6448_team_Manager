@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+<script type="module" defer src="./script.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Website Manager</h1>
+    <input id="search" type="search" placeholder="Filter by key or text" aria-label="Filter entries">
+  </header>
+
+  <main>
+    <section class="addPanel">
+      <h2>Add new text</h2>
+      <form id="addForm">
+        <label>
+          Key
+          <input id="newKey" type="text" placeholder="home.welcome" autocomplete="off" required>
+        </label>
+        <label>
+          Text
+          <textarea id="newValue" rows="2" required></textarea>
+        </label>
+        <button type="submit" class="primary">Add text</button>
+      </form>
+    </section>
+
+    <section id="entries" aria-live="polite">
+      <p class="empty">Loading...</p>
+    </section>
+  </main>
+
+  <div id="toast" role="status"></div>
+  <script src="./script.js"></script>
+</body>
+</html>
