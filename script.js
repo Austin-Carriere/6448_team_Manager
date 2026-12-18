@@ -16,7 +16,7 @@ function toast(message, isError = false) {
 }
 
 async function api(method, body) {
-    const res = await fetch("/api/content", {
+    const res = await fetch("./functions/api/content", {
         method,
         headers: { "Content-Type": "application/json" },
         body: body ? JSON.stringify(body) : undefined
