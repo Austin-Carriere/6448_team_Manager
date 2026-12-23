@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photos - Website Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header>
+    <h1>Website Manager</h1>
+    <nav>
+      <a href="./index.html">Text</a>
+      <a href="./photos.html" aria-current="page">Photos</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="addPanel">
+      <h2>Upload photos</h2>
+      <form id="uploadForm">
+        <label>
+          Photos
+          <input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple required>
+        </label>
+        <label>
+          Gallery
+          <input id="gallery" type="text" list="galleryList" value="main" autocomplete="off" required>
+          <datalist id="galleryList"></datalist>
+        </label>
+        <p class="hint">Photos are resized to 1600px wide before uploading. Add captions and descriptions after they upload.</p>
+        <button type="submit" id="uploadBtn" class="primary">Upload photos</button>
+      </form>
+    </section>
+
+    <section id="photos" aria-live="polite">
+      <p class="empty">Loading...</p>
+    </section>
+  </main>
+
+  <div id="toast" role="status"></div>
+  <script src="./photos.js"></script>
+</body>
+</html>
